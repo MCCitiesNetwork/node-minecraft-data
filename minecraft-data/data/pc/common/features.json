@@ -856,6 +856,14 @@
     ]
   },
   {
+    "name": "playerActionChangeDestroyDirection",
+    "description": "player_action (block_dig) has change_destroy_direction at 1, moving abort, stop and later actions up by one",
+    "versions": [
+      "26.3",
+      "latest"
+    ]
+  },
+  {
     "name": "playerInfoActionIsBitfield",
     "description": "The player_info packet may contain multiple actions in one packet. The actions field is a bitfield signifying what actions are included",
     "versions": [
