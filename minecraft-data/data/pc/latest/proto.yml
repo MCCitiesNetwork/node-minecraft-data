@@ -2344,10 +2344,10 @@
          data: i64[]varint
       chunkData: ByteArray
       blockEntities: chunkBlockEntity[]varint
-      skyLightMask: i64[]varint
-      blockLightMask: i64[]varint
-      emptySkyLightMask: i64[]varint
-      emptyBlockLightMask: i64[]varint
+      skyLightMask: u8[]varint
+      blockLightMask: u8[]varint
+      emptySkyLightMask: u8[]varint
+      emptyBlockLightMask: u8[]varint
       skyLight: []varint
          _: u8[]varint
       blockLight: []varint
@@ -2375,10 +2375,10 @@
    packet_update_light:
       chunkX: varint
       chunkZ: varint
-      skyLightMask: i64[]varint
-      blockLightMask: i64[]varint
-      emptySkyLightMask: i64[]varint
-      emptyBlockLightMask: i64[]varint
+      skyLightMask: u8[]varint
+      blockLightMask: u8[]varint
+      emptySkyLightMask: u8[]varint
+      emptyBlockLightMask: u8[]varint
       skyLight: []varint
          _: u8[]varint
       blockLight: []varint
@@ -2538,7 +2538,7 @@
       unsignedChatContent?: anonymousNbt
       filterType: varint
       filterTypeMask: filterType ?
-         if 2: i64[]varint
+         if 2: u8[]varint
          default: void
       type: ChatTypesHolder
       networkName: anonymousNbt
