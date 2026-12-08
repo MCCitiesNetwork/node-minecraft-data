@@ -32,7 +32,28 @@ function prepLines (raw) {
  * @returns {[Record<string,string>, Record<string,string>]}
  */
 function getEntityTypes (versionDir) {
-  const entityTypes = fs.readFileSync(`${versionDir}/client/net/minecraft/world/entity/EntityType.java`, 'utf8')
+  const entityDir = `${versionDir}/client/net/minecraft/world/entity`
+  // 26.3+ registers the types in EntityTypes.java, keyed by the ResourceKeys in EntityTypeIds.java:
+  //   PIG = register(EntityTypeIds.PIG, EntityType.Builder.of(Pig::new, ...)) and PIG = create("pig")
+  if (fs.existsSync(`${entityDir}/EntityTypes.java`)) {
+    const ids = {}
+    for (const line of prepLines(fs.readFileSync(`${entityDir}/EntityTypeIds.java`, 'utf8'))) {
+      const m = line.match(/([A-Z_0-9]+) = create\("([a-z0-9_]+)"\)/)
+      if (m) ids[m[1]] = m[2]
+    }
+    const classNameTo = {}
+    const nameToClass = {}
+    for (const line of prepLines(fs.readFileSync(`${entityDir}/EntityTypes.java`, 'utf8'))) {
+      const m = line.match(/EntityType<(.*)> [A-Z_0-9]+ = register\(\W*EntityTypeIds\.([A-Z_0-9]+)/)
+      if (!m) continue
+      const name = ids[m[2]]
+      if (!name) throw new Error('No EntityTypeIds entry for ' + m[2])
+      classNameTo[m[1]] = name
+      nameToClass[name] = m[1]
+    }
+    return [classNameTo, nameToClass]
+  }
+  const entityTypes = fs.readFileSync(`${entityDir}/EntityType.java`, 'utf8')
   const entityTypesLines = prepLines(entityTypes)
   const classNameTo = {}
   const nameToClass = {}
