@@ -1300,6 +1300,22 @@
     ]
   },
   {
+    "name": "teleportConfirmHasPosition",
+    "description": "teleport_confirm carries the resolved position and rotation after the teleport id",
+    "versions": [
+      "26.3",
+      "latest"
+    ]
+  },
+  {
+    "name": "swingAnimationPacket",
+    "description": "arm swings are sent as punch (main hand only) and received as swing_animation; animation no longer carries swings and its ids are renumbered (0 wake up, 1 critical hit, 2 magic critical hit)",
+    "versions": [
+      "26.3",
+      "latest"
+    ]
+  },
+  {
     "name": "useItemWithBlockPlace",
     "description": "use item is done with block place packet",
     "versions": [
