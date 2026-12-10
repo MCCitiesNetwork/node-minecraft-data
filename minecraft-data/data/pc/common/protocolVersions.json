@@ -1,5 +1,11 @@
 [
   {
+    "version": 778,
+    "minecraftVersion": "26.4",
+    "majorVersion": "26.4",
+    "releaseType": "release"
+  },
+  {
     "minecraftVersion": "26.4-snapshot-6",
     "version": 1073742168,
     "dataVersion": 5126,
