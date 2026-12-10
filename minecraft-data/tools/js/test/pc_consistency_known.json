@@ -2666,5 +2666,15 @@
       "blockLoot grass: no such block",
       "blockLoot tall_grass drops grass: no such item"
     ]
+  },
+  "26.4 | loot tables name blocks, entities and items that exist": {
+    "reason": "PrismarineJS/minecraft-data#1312 (loot regenerated)",
+    "problems": [
+      "blockLoot chain drops chain: no such item",
+      "blockLoot chain: no such block",
+      "blockLoot grass drops grass: no such item",
+      "blockLoot grass: no such block",
+      "blockLoot tall_grass drops grass: no such item"
+    ]
   }
 }

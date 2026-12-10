@@ -689,6 +689,14 @@
     ]
   },
   {
+    "name": "jukeboxMenu",
+    "description": "the jukebox has its own menu type (MenuType.JUKEBOX, a three-row container) at id 8 of the menu registry, before anvil",
+    "versions": [
+      "26.4",
+      "latest"
+    ]
+  },
+  {
     "name": "lessCharsInChat",
     "description": "max chars in chat",
     "versions": [
@@ -701,6 +709,14 @@
     "description": "chunk light data is sent in a separate packet",
     "versions": [
       "1.14",
+      "latest"
+    ]
+  },
+  {
+    "name": "loginConnectionOptions",
+    "description": "login uses an X25519 key exchange (encryption_begin carries a salt and X.509 key, the reply a key and HMAC), and compression and encryption are switched on by option flags in success and apply_options: inbound before the client replies, outbound after",
+    "versions": [
+      "26.4",
       "latest"
     ]
   },
