@@ -705,6 +705,14 @@
     ]
   },
   {
+    "name": "loginConnectionOptions",
+    "description": "login uses an X25519 key exchange (encryption_begin carries a salt and X.509 key, the reply a key and HMAC), and compression and encryption are switched on by option flags in success and apply_options: inbound before the client replies, outbound after",
+    "versions": [
+      "26.4",
+      "latest"
+    ]
+  },
+  {
     "name": "mcDataHasEntityMetadata",
     "description": "Entity Metadata is defined in mcdata",
     "versions": [
