@@ -689,6 +689,14 @@
     ]
   },
   {
+    "name": "jukeboxMenu",
+    "description": "the jukebox has its own menu type (MenuType.JUKEBOX, a three-row container) at id 8 of the menu registry, before anvil",
+    "versions": [
+      "26.4",
+      "latest"
+    ]
+  },
+  {
     "name": "lessCharsInChat",
     "description": "max chars in chat",
     "versions": [
